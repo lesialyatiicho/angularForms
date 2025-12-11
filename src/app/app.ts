@@ -1,12 +1,30 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('forms');
+  name = '';
+  lastName = '';
+  email = '';
+  password = '';
+  passwordCheck = '';
+
+  submitForm(form: NgForm) {
+    if (form.valid && this.password === this.passwordCheck) {
+      alert(`Registration is done!\n
+Name: ${this.name}\n
+Last name: ${this.lastName}\n
+Email: ${this.email}`);
+      form.resetForm();
+    } else {
+      alert('Form is invalid!\n');
+    }
+  }
 }
